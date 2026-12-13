@@ -1,0 +1,50 @@
+RELAY — VS CODE SETUP GUIDE (WINDOWS)
+
+Everything for this project is contained in this single folder: Relay.
+Extract the ZIP first, then open the Relay folder in VS Code.
+
+1. Install Python 3.10 or newer.
+2. Open VS Code.
+3. Select File > Open Folder and choose the extracted Relay folder.
+4. Open Terminal > New Terminal.
+
+Run these commands in the VS Code terminal:
+
+    python -m venv venv
+    .\venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    Copy-Item .env.example .env
+    python scripts/validate_pack.py
+
+If PowerShell blocks virtual-environment activation, run:
+
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+    .\venv\Scripts\Activate.ps1
+
+Start these three processes in three separate VS Code terminals.
+Keep each terminal running.
+
+TERMINAL 1 — MOCK WORLD
+    python scripts/mock_world.py --port 9210
+
+TERMINAL 2 — API SERVER
+    uvicorn app.main:app --reload --port 8080
+
+TERMINAL 3 — BACKGROUND WORKER
+    python -m app.worker
+
+Open:
+    Dashboard: http://localhost:8080
+    API docs:  http://localhost:8080/docs
+
+Default demo API token:
+    relay-demo-token
+
+Run tests in a fourth terminal (with the virtual environment activated):
+    pytest -q
+
+Notes:
+- Do not run the API or worker before installing requirements.
+- Keep the mock world, API, and worker terminals running while testing workflows.
+- The current implementation is an initial capstone foundation. Complete the supplied
+  smoke-test and crash/restart verification before treating it as submission-ready.

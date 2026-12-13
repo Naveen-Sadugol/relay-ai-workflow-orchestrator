@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay Console</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><div><h1>Relay <span>Workflow Orchestrator</span></h1><p>Durable automation · AI decisions · Human control</p></div>
+<div class="token"><label>API token</label><input id="token" value="relay-demo-token"><button onclick="refresh()">Connect</button></div></header>
+<main><section class="stats"><article><small>WORKFLOWS</small><b id="workflowCount">—</b></article><article><small>RUNS</small><b id="runCount">—</b></article><article><small>PENDING APPROVALS</small><b id="approvalCount">—</b></article></section>
+<section><div class="sectionhead"><h2>Workflows</h2><button onclick="loadWorkflows()">Refresh</button></div><div id="workflows" class="cards"></div></section>
+<section><div class="sectionhead"><h2>Pending approvals</h2><button onclick="loadApprovals()">Refresh</button></div><div id="approvals"></div></section>
+<section><div class="sectionhead"><h2>Recent runs & traces</h2><button onclick="loadRuns()">Refresh</button></div><div id="runs"></div></section></main>
+<script src="/static/app.js"></script></body></html>
